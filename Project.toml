@@ -1,0 +1,21 @@
+name = "PowerBalance"
+uuid = "3a7ba5ff-60e5-4671-9c42-bf79adced2fe"
+version = "0.1.0"
+
+[deps]
+DelimitedFiles = "8bb1440f-4735-579b-a4ab-409b98df4dab"
+EFIT = "cda752c5-6b03-55a3-9e33-132a441b0c17"
+FUSE = "e64856f0-3bb8-4376-b4b7-c03396503992"
+IMAS = "13ead8c1-b7d1-41bb-a6d0-5b8b65ed587a"
+Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+
+[compat]
+IMAS = "7.6.3"
+julia = "1.11"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
