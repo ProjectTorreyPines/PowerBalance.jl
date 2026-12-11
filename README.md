@@ -1,5 +1,7 @@
 # PowerBalance.jl
 
+[![CI](https://github.com/ProjectTorreyPines/PowerBalance.jl/actions/workflows/runtests.yml/badge.svg)](https://github.com/ProjectTorreyPines/PowerBalance.jl/actions/workflows/runtests.yml)
+
 Interpretive power-balance analysis of tokamak discharges with [FUSE](https://github.com/ProjectTorreyPines/FUSE.jl):
 heating, current drive, radiation and the current profile from measured profiles and equilibria, slice by slice.
 

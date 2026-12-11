@@ -11,7 +11,13 @@ Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 
 [compat]
+DelimitedFiles = "1"
+EFIT = "1"
+FUSE = "1.2.2"
 IMAS = "7.6.3"
+Logging = "1"
+Printf = "1"
+Test = "1"
 julia = "1.11"
 
 [extras]

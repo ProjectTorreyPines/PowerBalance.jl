@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PTP_READ_TOKEN: ${{ secrets.PTP_READ_TOKEN }}
+
+jobs:
+  test:
+    name: Julia ${{ matrix.version }} - ${{ matrix.os }} - ${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - "1.11"
+          - "1.x"
+        os:
+          - ubuntu-latest
+        arch:
+          - x64
+    env:
+      GKSwstype: 100 # no interactive plot output
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.version }}
+          arch: ${{ matrix.arch }}
+
+      - uses: julia-actions/cache@v2
+
+      # FUSE and its packages are registered in FuseRegistry
+      - name: Add FuseRegistry and General
+        run: |
+          rm -rf ~/.julia/registries/FuseRegistry
+          julia -e 'using Pkg; Pkg.Registry.add(RegistrySpec(url="https://github.com/ProjectTorreyPines/FuseRegistry.jl.git")); Pkg.Registry.add("General"); Pkg.Registry.update()'
+          AUTH="${PTP_READ_TOKEN:+project-torrey-pines:$PTP_READ_TOKEN@}"
+          find ~/.julia/registries/FuseRegistry -type f -name 'Package.toml' -exec sed -i "s|git@github.com:|https://${AUTH}github.com/|g" {} +
+
+      # JULIA_PKG_PRECOMPILE_AUTO=0: skip Pkg's auto-precompile after resolving, which fails on Julia 1.13.2 with
+      # "Unknown package: <indirect dep>" (JuliaLang/Pkg.jl#4866); the test step precompiles anyway.
+      - uses: julia-actions/julia-buildpkg@v1
+        env:
+          JULIA_PKG_PRECOMPILE_AUTO: "0"
+
+      - uses: julia-actions/julia-runtest@v1
